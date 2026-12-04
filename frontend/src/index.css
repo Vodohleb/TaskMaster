@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 33% 98%;
+    --foreground: 224 40% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 40% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 40% 12%;
+
+    --primary: 250 84% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 250 40% 95%;
+    --secondary-foreground: 250 40% 25%;
+
+    --muted: 220 20% 94%;
+    --muted-foreground: 220 12% 45%;
+
+    --accent: 292 84% 61%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 78% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 30 60% 15%;
+
+    --border: 220 20% 88%;
+    --input: 220 20% 88%;
+    --ring: 250 84% 60%;
+
+    --radius: 0.85rem;
+  }
+
+  .dark {
+    --background: 228 30% 7%;
+    --foreground: 220 30% 96%;
+
+    --card: 228 26% 11%;
+    --card-foreground: 220 30% 96%;
+
+    --popover: 228 28% 10%;
+    --popover-foreground: 220 30% 96%;
+
+    --primary: 250 90% 67%;
+    --primary-foreground: 250 40% 8%;
+
+    --secondary: 228 20% 17%;
+    --secondary-foreground: 220 25% 92%;
+
+    --muted: 228 20% 16%;
+    --muted-foreground: 220 14% 62%;
+
+    --accent: 292 88% 68%;
+    --accent-foreground: 292 40% 10%;
+
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 160 72% 45%;
+    --success-foreground: 160 40% 8%;
+
+    --warning: 38 92% 58%;
+    --warning-foreground: 30 60% 12%;
+
+    --border: 228 18% 20%;
+    --input: 228 18% 22%;
+    --ring: 250 90% 67%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-primary/30;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-muted-foreground/25;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/45;
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply border border-white/10 bg-white/5 backdrop-blur-xl;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-indigo-400 via-violet-400 to-pink-400 bg-clip-text text-transparent;
+  }
+
+  .gradient-brand {
+    @apply bg-gradient-to-br from-indigo-500 via-violet-500 to-pink-500;
+  }
+
+  .aurora {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .aurora::before,
+  .aurora::after {
+    content: "";
+    position: absolute;
+    width: 42rem;
+    height: 42rem;
+    border-radius: 9999px;
+    filter: blur(120px);
+    opacity: 0.35;
+  }
+
+  .aurora::before {
+    background: radial-gradient(circle, #6366f1 0%, transparent 70%);
+    top: -14rem;
+    left: -10rem;
+    animation: float 12s ease-in-out infinite;
+  }
+
+  .aurora::after {
+    background: radial-gradient(circle, #ec4899 0%, transparent 70%);
+    bottom: -18rem;
+    right: -12rem;
+    animation: float 15s ease-in-out infinite reverse;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10;
+  }
+}

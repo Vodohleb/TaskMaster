@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: tasker-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-tasker}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tasker}
+      POSTGRES_DB: ${POSTGRES_DB:-tasker}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - tasker-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-tasker} -d ${POSTGRES_DB:-tasker}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  tasker-pgdata:
